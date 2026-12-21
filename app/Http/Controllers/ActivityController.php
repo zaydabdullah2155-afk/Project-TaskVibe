@@ -8,6 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
+use Carbon\Carbon;
 
 class ActivityController extends Controller
 {
@@ -118,6 +119,44 @@ class ActivityController extends Controller
         return redirect()->route('activities.index')
             ->with('success', 'Pengingat berhasil ditambahkan.');
     }
+
+    public function calendar(Request $request): View
+{
+    // Mengambil bulan yang dipilih
+    $selectedMonth = $request->input('month', now()->format('Y-m'));
+
+    // Validasi format bulan
+    try {
+        $date = Carbon::createFromFormat('!Y-m', $selectedMonth);
+    } catch (\Exception $e) {
+        $date = now()->startOfMonth();
+    }
+
+    $startDate = $date->copy()->startOfMonth();
+    $endDate = $date->copy()->endOfMonth();
+
+    // Mengambil aktivitas milik user pada bulan tersebut
+    $activities = $request->user()->activities()
+        ->whereNotNull('deadline_at')
+        ->whereBetween('deadline_at', [
+            $startDate,
+            $endDate->copy()->endOfDay()
+        ])
+        ->orderBy('deadline_at')
+        ->get();
+
+    // Mengelompokkan aktivitas berdasarkan tanggal
+    $calendarActivities = $activities->groupBy(function ($activity) {
+        return Carbon::parse($activity->deadline_at)->format('Y-m-d');
+    });
+
+    return view('activities.calendar', compact(
+        'date',
+        'startDate',
+        'endDate',
+        'calendarActivities'
+    ));
+}
 
     public function edit(Activity $activity): View
     {

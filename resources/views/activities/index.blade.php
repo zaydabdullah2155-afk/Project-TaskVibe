@@ -871,11 +871,12 @@
 
         <div class="menu-title">MENU UTAMA</div>
 
-        <nav class="menu">
-            <a href="#dashboard" class="active">⌂ Dashboard</a>
-            <a href="#aktivitas">▣ Aktivitas</a>
-            <a href="#tambah">＋ Tambah Pengingat</a>
-        </nav>
+    <nav class="menu">
+        <a href="#dashboard" class="active">⌂ Dashboard</a>
+        <a href="#aktivitas">▣ Aktivitas</a>
+        <a href="{{ route('activities.calendar') }}">▦ Kalender</a>
+        <a href="#tambah">＋ Tambah Pengingat</a>
+    </nav>
 
         <div class="sidebar-bottom">
             <form method="POST" action="{{ route('logout') }}">

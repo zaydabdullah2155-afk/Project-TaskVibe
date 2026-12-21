@@ -16,6 +16,8 @@ Route::middleware('auth')->group(function () {
     Route::put('/activities/{activity}', [ActivityController::class, 'update'])->name('activities.update');
     Route::patch('/activities/{activity}/toggle', [ActivityController::class, 'toggle'])->name('activities.toggle');
     Route::delete('/activities/{activity}', [ActivityController::class, 'destroy'])->name('activities.destroy');
+    Route::get('/kalender', [ActivityController::class, 'calendar'])
+    ->name('activities.calendar');
 });
 
 require __DIR__.'/auth.php';
