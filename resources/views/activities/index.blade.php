@@ -1254,6 +1254,26 @@
                         >
 
                         <label>
+        <small>🔔 Nada Dering</small>
+    </label>
+
+    <div style="display:flex; gap:10px;">
+    <select id="ringtone" name="ringtone">
+        <option value="default">Default</option>
+        <option value="bell">Bell</option>
+        <option value="digital">Digital</option>
+        <option value="gentle">Gentle</option>
+        <option value="none">Tanpa Suara</option>
+    </select>
+
+    <button type="button"
+        onclick="previewRingtone()"
+        class="secondary-button">
+        ▶ Preview
+    </button>
+    </div>
+
+                        <label>
                             <small>Batas Waktu Selesai (opsional)</small>
                         </label>
 
@@ -1311,6 +1331,53 @@
 </div>
 
 <script>
+   async function previewRingtone() {
+    const ringtone = document.getElementById('ringtone').value;
+
+    if (ringtone === 'none') {
+        alert('Nada dering dinonaktifkan.');
+        return;
+    }
+
+    try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const audioContext = new AudioContext();
+
+        await audioContext.resume();
+
+        const frequencies = {
+            default: 600,
+            bell: 1000,
+            digital: 1300,
+            gentle: 400
+        };
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.type = 'sine';
+        oscillator.frequency.value = frequencies[ringtone] || 600;
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        gain.gain.setValueAtTime(0.5, audioContext.currentTime);
+        gain.gain.setValueAtTime(0.5, audioContext.currentTime + 0.5);
+        gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            audioContext.currentTime + 1
+        );
+
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + 1);
+
+        setTimeout(() => audioContext.close(), 1500);
+
+    } catch (error) {
+        alert('Gagal memutar suara: ' + error.message);
+        console.error(error);
+    }
+}
     function pad(n) {
         return String(n).padStart(2, '0');
     }
