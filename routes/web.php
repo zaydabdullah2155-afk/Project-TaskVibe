@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ActivityController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect()->route('activities.index'));
@@ -18,6 +19,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/activities/{activity}', [ActivityController::class, 'destroy'])->name('activities.destroy');
     Route::get('/kalender', [ActivityController::class, 'calendar'])
     ->name('activities.calendar');
+    Route::get('/settings', function () {
+    return view('settings.settings');
+})->name('settings');
+    
 });
 
 require __DIR__.'/auth.php';

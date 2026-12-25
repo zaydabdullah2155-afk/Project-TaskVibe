@@ -4,6 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TaskVibe - Dashboard</title>
+    <script>
+    (function () {
+        const savedTheme = localStorage.getItem('taskvibe_theme') || 'dark';
+
+        if (savedTheme === 'light') {
+            document.documentElement.classList.add('light-mode');
+        } else {
+            document.documentElement.classList.remove('light-mode');
+        }
+    })();
+</script>
 
     <style>
         * {
@@ -850,6 +861,278 @@
                 grid-template-columns: 1fr 1fr;
             }
         }
+
+
+/* =========================================
+   TASKVIBE - LIGHT MODE
+   Futuristic Blue Glass Theme
+========================================= */
+
+/* LIGHT MODE BACKGROUND */
+html.light-mode {
+    background-color: #dceaf5 !important;
+    color: #172b43 !important;
+}
+
+html.light-mode body {
+    background-color: #dceaf5 !important;
+    color: #172b43 !important;
+
+    /* Pertahankan gambar background asli Dashboard */
+    background-blend-mode: screen;
+    background-attachment: fixed;
+}
+
+/* Background decoration */
+html.light-mode body::before,
+html.light-mode body::after {
+    opacity: 0.15;
+}
+
+/* SIDEBAR */
+html.light-mode .sidebar {
+    background: linear-gradient(
+        180deg,
+        rgba(232, 242, 250, 0.97),
+        rgba(211, 226, 240, 0.97)
+    ) !important;
+    color: #172b43 !important;
+    border-right: 1px solid rgba(148, 163, 184, 0.45) !important;
+    box-shadow: 5px 0 25px rgba(15, 35, 60, 0.06);
+}
+
+html.light-mode .logo {
+    color: #10243b !important;
+    text-shadow: 0 0 15px rgba(20, 184, 166, 0.12);
+}
+
+/* SIDEBAR MENU */
+html.light-mode .menu a {
+    color: #52677e !important;
+    transition: all 0.25s ease;
+}
+
+html.light-mode .menu a:hover {
+    color: #087f91 !important;
+    background: rgba(20, 184, 166, 0.12) !important;
+}
+
+html.light-mode .menu a.active {
+    color: #082638 !important;
+    box-shadow: 0 5px 18px rgba(20, 184, 166, 0.20);
+}
+
+/* MAIN CONTENT */
+html.light-mode .main {
+    background: transparent !important;
+}
+
+/* HEADER */
+html.light-mode .topbar h1 {
+    background: none !important;
+    -webkit-text-fill-color: #10243b !important;
+    color: #10243b !important;
+}
+
+html.light-mode .topbar p {
+    color: #63788e !important;
+}
+
+html.light-mode .user-badge {
+    background: rgba(255, 255, 255, 0.55) !important;
+    color: #946b12 !important;
+    border-color: rgba(212, 175, 55, 0.75) !important;
+    box-shadow: 0 4px 15px rgba(15, 35, 60, 0.06);
+}
+
+/* GAMIFICATION CARD */
+html.light-mode .gamify {
+    background: linear-gradient(
+        120deg,
+        rgba(220, 237, 247, 0.96),
+        rgba(209, 233, 237, 0.94)
+    ) !important;
+    color: #172b43 !important;
+    border-color: rgba(212, 175, 55, 0.75) !important;
+    box-shadow: 0 8px 28px rgba(15, 35, 60, 0.09);
+}
+
+html.light-mode .gamify h3 {
+    color: #10243b !important;
+}
+
+html.light-mode .gamify p,
+html.light-mode .xp-info {
+    color: #526b80 !important;
+}
+
+html.light-mode .xp-box {
+    background: rgba(255, 255, 255, 0.55) !important;
+    color: #172b43 !important;
+    border-color: rgba(148, 163, 184, 0.4) !important;
+}
+
+/* STATISTICS & CONTENT CARDS */
+html.light-mode .stat-card,
+html.light-mode .card {
+    background: linear-gradient(
+        145deg,
+        rgba(241, 248, 253, 0.94),
+        rgba(224, 237, 247, 0.92)
+    ) !important;
+    color: #172b43 !important;
+    border-color: rgba(148, 163, 184, 0.45) !important;
+    box-shadow:
+        0 8px 25px rgba(15, 35, 60, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+html.light-mode .stat-card h2,
+html.light-mode .card-header h3 {
+    color: #10243b !important;
+}
+
+html.light-mode .stat-card small,
+html.light-mode .card p,
+html.light-mode .card-header span {
+    color: #63788e !important;
+}
+
+/* ACTIVITY */
+html.light-mode .activity-info strong {
+    color: #172b43 !important;
+}
+
+html.light-mode .activity-info small {
+    color: #63788e !important;
+}
+
+html.light-mode .activity-item {
+    border-bottom-color: rgba(148, 163, 184, 0.35) !important;
+}
+
+html.light-mode .activity-chart-label {
+    fill: #63788e !important;
+}
+
+html.light-mode .activity-chart-dot {
+    fill: #f8fcff !important;
+}
+
+/* FORM */
+html.light-mode .filter-field label,
+html.light-mode .add-form label {
+    color: #52677e !important;
+}
+
+html.light-mode .add-form input,
+html.light-mode .add-form textarea,
+html.light-mode .add-form select,
+html.light-mode .filter-form input,
+html.light-mode .filter-form select {
+    background: rgba(248, 252, 255, 0.88) !important;
+    color: #172b43 !important;
+    border-color: rgba(148, 163, 184, 0.55) !important;
+}
+
+html.light-mode .add-form input:focus,
+html.light-mode .add-form textarea:focus,
+html.light-mode .add-form select:focus,
+html.light-mode .filter-form input:focus,
+html.light-mode .filter-form select:focus {
+    border-color: #14b8a6 !important;
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.12) !important;
+    outline: none;
+}
+
+html.light-mode .add-form select,
+html.light-mode .filter-form select,
+html.light-mode .add-form input[type="time"],
+html.light-mode .add-form input[type="datetime-local"] {
+    color-scheme: light;
+}
+
+/* BUTTON */
+html.light-mode .secondary-button {
+    background: linear-gradient(135deg, #dce8f2, #cbdce9) !important;
+    color: #29445d !important;
+    border-color: rgba(148, 163, 184, 0.5) !important;
+}
+
+html.light-mode .secondary-button:hover {
+    background: #c8dce9 !important;
+}
+
+/* PROGRESS */
+html.light-mode .progress-track,
+html.light-mode .xp-track {
+    background: rgba(148, 163, 184, 0.25) !important;
+}
+
+/* EMPTY STATE */
+html.light-mode .empty-state {
+    color: #63788e !important;
+}
+
+
+/* =========================================
+   LIGHT MODE - TEXT READABILITY
+========================================= */
+
+/* Judul dan teks utama */
+html.light-mode .main,
+html.light-mode .main h1,
+html.light-mode .main h2,
+html.light-mode .main h3,
+html.light-mode .main h4 {
+    color: #10243b !important;
+}
+
+/* Deskripsi dan teks pendukung */
+html.light-mode .main p,
+html.light-mode .main small,
+html.light-mode .main label,
+html.light-mode .main span {
+    color: #40566d;
+}
+
+/* Judul kartu */
+html.light-mode .card-header h3,
+html.light-mode .stat-card h2,
+html.light-mode .gamify h3 {
+    color: #10243b !important;
+    font-weight: 700;
+}
+
+/* Informasi aktivitas */
+html.light-mode .activity-info strong {
+    color: #10243b !important;
+    font-weight: 700;
+}
+
+html.light-mode .activity-info small {
+    color: #52677e !important;
+}
+
+/* Form dan placeholder */
+html.light-mode input,
+html.light-mode textarea,
+html.light-mode select {
+    color: #172b43 !important;
+}
+
+html.light-mode input::placeholder,
+html.light-mode textarea::placeholder {
+    color: #71849a !important;
+    opacity: 1;
+}
+
+/* Teks status */
+html.light-mode .empty-state {
+    color: #52677e !important;
+}
+
+
     </style>
 </head>
 
@@ -872,10 +1155,14 @@
         <div class="menu-title">MENU UTAMA</div>
 
     <nav class="menu">
-        <a href="#dashboard" class="active">⌂ Dashboard</a>
-        <a href="#aktivitas">▣ Aktivitas</a>
-        <a href="{{ route('activities.calendar') }}">▦ Kalender</a>
-        <a href="#tambah">＋ Tambah Pengingat</a>
+    <a href="#dashboard" class="active">⌂ Dashboard</a>
+    <a href="#aktivitas">▣ Aktivitas</a>
+    <a href="{{ route('activities.calendar') }}">▦ Kalender</a>
+    <a href="#tambah">＋ Tambah Pengingat</a>
+    <a href="{{ route('settings') }}"
+       class="{{ request()->routeIs('settings') ? 'active' : '' }}">
+        ⚙ Pengaturan
+    </a>
     </nav>
 
         <div class="sidebar-bottom">
